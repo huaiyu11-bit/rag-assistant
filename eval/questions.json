@@ -1,0 +1,22 @@
+[
+  {"question": "什么是 RAG？", "expected_source": "rag-guide.md", "expected_section": "RAG 基本原理", "answer_keywords": ["检索", "生成"]},
+  {"question": "RAG 能彻底消除幻觉吗？", "expected_source": "rag-guide.md", "expected_section": "RAG 基本原理", "answer_keywords": ["不能"]},
+  {"question": "系统支持哪些文档格式？", "expected_source": "rag-guide.md", "expected_section": "文档解析与切块", "answer_keywords": ["Markdown", "TXT", "PDF"]},
+  {"question": "默认文本块大小是多少？", "expected_source": "rag-guide.md", "expected_section": "文档解析与切块", "answer_keywords": ["500"]},
+  {"question": "相邻文本块默认重叠多少字符？", "expected_source": "rag-guide.md", "expected_section": "文档解析与切块", "answer_keywords": ["80"]},
+  {"question": "文本块过大有什么缺点？", "expected_source": "rag-guide.md", "expected_section": "文档解析与切块", "answer_keywords": ["无关信息"]},
+  {"question": "项目默认使用哪个 Embedding 模型？", "expected_source": "rag-guide.md", "expected_section": "Embedding 向量", "answer_keywords": ["text-embedding-v3"]},
+  {"question": "为什么入库和查询要使用同一个 Embedding 模型？", "expected_source": "rag-guide.md", "expected_section": "Embedding 向量", "answer_keywords": ["向量空间"]},
+  {"question": "项目使用了哪种 FAISS 索引？", "expected_source": "rag-guide.md", "expected_section": "FAISS 向量索引", "answer_keywords": ["IndexFlatIP"]},
+  {"question": "索引和元数据分别保存在哪里？", "expected_source": "rag-guide.md", "expected_section": "FAISS 向量索引", "answer_keywords": ["index.faiss", "metadata.json"]},
+  {"question": "默认 Top-K 是多少？", "expected_source": "rag-guide.md", "expected_section": "检索策略", "answer_keywords": ["4"]},
+  {"question": "Top-K 设置太大可能带来什么问题？", "expected_source": "rag-guide.md", "expected_section": "检索策略", "answer_keywords": ["噪声"]},
+  {"question": "默认最低相似度阈值是多少？", "expected_source": "rag-guide.md", "expected_section": "检索策略", "answer_keywords": ["0.25"]},
+  {"question": "答案中的引用编号采用什么格式？", "expected_source": "rag-guide.md", "expected_section": "Prompt 与引用", "answer_keywords": ["[1]"]},
+  {"question": "没有检索到相关资料时系统会怎么回答？", "expected_source": "rag-guide.md", "expected_section": "无依据拒答", "answer_keywords": ["根据现有知识库无法回答"]},
+  {"question": "评测脚本使用哪些自动化指标？", "expected_source": "rag-guide.md", "expected_section": "效果评测", "answer_keywords": ["检索命中率", "关键词通过率"]},
+  {"question": "如果引用包含正确答案但最终回答错误，应该优先检查什么？", "expected_source": "rag-guide.md", "expected_section": "故障定位", "answer_keywords": ["Prompt", "生成"]},
+  {"question": "API Key 应该保存在哪里，能否提交到仓库？", "expected_source": "rag-guide.md", "expected_section": "配置与安全", "answer_keywords": [".env", "不能"]},
+  {"question": "系统支持上传 PNG 和 JPG 图片吗？", "expected_source": null, "expected_section": null, "answer_keywords": ["根据现有知识库无法回答"]},
+  {"question": "法国的首都是哪里？", "expected_source": null, "expected_section": null, "answer_keywords": ["根据现有知识库无法回答"]}
+]

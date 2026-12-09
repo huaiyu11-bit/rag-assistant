@@ -1,0 +1,371 @@
+{
+  "config": {
+    "chunk_size": 500,
+    "chunk_overlap": 80,
+    "top_k": 2,
+    "generation_enabled": true
+  },
+  "metrics": {
+    "total_questions": 20,
+    "retrieval_hit_rate": 1.0,
+    "answer_keyword_pass_rate": 1.0,
+    "refusal_pass_rate": 1.0
+  },
+  "results": [
+    {
+      "question": "什么是 RAG？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "RAG 是检索增强生成（Retrieval-Augmented Generation）[1]。其工作流程为：系统收到问题后，先从知识库中检索相关文本，再将检索到的文本与问题一并交给大语言模型生成答案[1]。该技术能够利用私有文档回答模型训练时未见过的内容，并通过提供依据减少幻觉，但无法彻底消除幻觉[1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "RAG 基本原理",
+          "score": 0.7076
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "Prompt 与引用",
+          "score": 0.4508
+        }
+      ]
+    },
+    {
+      "question": "RAG 能彻底消除幻觉吗？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "不能。RAG 可以通过提供依据来减少幻觉，但不能彻底消除幻觉[1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "RAG 基本原理",
+          "score": 0.8038
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "故障定位",
+          "score": 0.5554
+        }
+      ]
+    },
+    {
+      "question": "系统支持哪些文档格式？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "根据现有资料，系统支持 Markdown、TXT 和 PDF 文档 [1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "文档解析与切块",
+          "score": 0.5948
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "API 设计",
+          "score": 0.4456
+        }
+      ]
+    },
+    {
+      "question": "默认文本块大小是多少？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "默认每个文本块最多 500 个字符[1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "文档解析与切块",
+          "score": 0.628
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "检索策略",
+          "score": 0.5077
+        }
+      ]
+    },
+    {
+      "question": "相邻文本块默认重叠多少字符？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "相邻文本块默认重叠 80 个字符。[1]",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "文档解析与切块",
+          "score": 0.6649
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "检索策略",
+          "score": 0.5444
+        }
+      ]
+    },
+    {
+      "question": "文本块过大有什么缺点？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "文本块过大会引入无关信息并增加调用成本[1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "文档解析与切块",
+          "score": 0.6235
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "故障定位",
+          "score": 0.4356
+        }
+      ]
+    },
+    {
+      "question": "项目默认使用哪个 Embedding 模型？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "项目默认使用的 Embedding 模型是 text-embedding-v3 [1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "Embedding 向量",
+          "score": 0.7766
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "FAISS 向量索引",
+          "score": 0.5165
+        }
+      ]
+    },
+    {
+      "question": "为什么入库和查询要使用同一个 Embedding 模型？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "根据资料[1]，文档入库和问题查询必须使用同一个 Embedding 模型，否则会导致向量维度和向量空间不一致，从而使检索结果不可靠[1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "Embedding 向量",
+          "score": 0.8085
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "FAISS 向量索引",
+          "score": 0.615
+        }
+      ]
+    },
+    {
+      "question": "项目使用了哪种 FAISS 索引？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "项目使用了 FAISS 的 IndexFlatIP 索引 [1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "FAISS 向量索引",
+          "score": 0.7492
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "Embedding 向量",
+          "score": 0.5414
+        }
+      ]
+    },
+    {
+      "question": "索引和元数据分别保存在哪里？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "索引保存在 `storage/index.faiss` [1]。文本、文档名和章节等元数据保存在 `storage/metadata.json` [1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "FAISS 向量索引",
+          "score": 0.6735
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "配置与安全",
+          "score": 0.4036
+        }
+      ]
+    },
+    {
+      "question": "默认 Top-K 是多少？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "根据资料[1]，系统默认的 Top-K 为 4。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "检索策略",
+          "score": 0.7526
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "效果评测",
+          "score": 0.4906
+        }
+      ]
+    },
+    {
+      "question": "Top-K 设置太大可能带来什么问题？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "根据现有资料，Top-K 设置太大可能引入噪声、分散模型注意力并增加 Token 成本 [1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "检索策略",
+          "score": 0.6668
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "效果评测",
+          "score": 0.5527
+        }
+      ]
+    },
+    {
+      "question": "默认最低相似度阈值是多少？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "默认最低相似度阈值是 0.25 [1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "检索策略",
+          "score": 0.6788
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "无依据拒答",
+          "score": 0.4572
+        }
+      ]
+    },
+    {
+      "question": "答案中的引用编号采用什么格式？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "答案中的引用编号采用 `[1]`、`[2]` 等格式 [1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "Prompt 与引用",
+          "score": 0.5867
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "故障定位",
+          "score": 0.4135
+        }
+      ]
+    },
+    {
+      "question": "没有检索到相关资料时系统会怎么回答？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "根据资料[1]，当检索结果为空或全部低于相似度阈值时，系统不调用聊天模型，直接回答“根据现有知识库无法回答该问题。”[1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "无依据拒答",
+          "score": 0.7371
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "Prompt 与引用",
+          "score": 0.5357
+        }
+      ]
+    },
+    {
+      "question": "评测脚本使用哪些自动化指标？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "根据资料[1]，评测脚本统计的指标包括检索命中率、答案关键词通过率和正确拒答率[1]。其中明确指出答案关键词通过率属于低成本的自动化指标[1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "效果评测",
+          "score": 0.5198
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "FAISS 向量索引",
+          "score": 0.3302
+        }
+      ]
+    },
+    {
+      "question": "如果引用包含正确答案但最终回答错误，应该优先检查什么？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "根据资料[1]，如果引用已经包含正确答案，但最终回答错误，应优先检查 Prompt、上下文组织和聊天模型[1]（此类情况属于生成问题）。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "故障定位",
+          "score": 0.6799
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "无依据拒答",
+          "score": 0.4677
+        }
+      ]
+    },
+    {
+      "question": "API Key 应该保存在哪里，能否提交到仓库？",
+      "retrieval_hit": true,
+      "answer_pass": true,
+      "answer": "根据资料[1]，API Key 应保存在本地的 `.env` 文件中。由于该文件已被 `.gitignore` 排除，因此不能提交到代码仓库[1]。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "配置与安全",
+          "score": 0.7331
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "FAISS 向量索引",
+          "score": 0.4109
+        }
+      ]
+    },
+    {
+      "question": "系统支持上传 PNG 和 JPG 图片吗？",
+      "retrieval_hit": null,
+      "answer_pass": true,
+      "answer": "根据现有知识库无法回答该问题。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "文档解析与切块",
+          "score": 0.4786
+        },
+        {
+          "document_name": "rag-guide.md",
+          "section": "配置与安全",
+          "score": 0.4158
+        }
+      ]
+    },
+    {
+      "question": "法国的首都是哪里？",
+      "retrieval_hit": null,
+      "answer_pass": true,
+      "answer": "根据现有知识库无法回答该问题。",
+      "sources": [
+        {
+          "document_name": "rag-guide.md",
+          "section": "FAISS 向量索引",
+          "score": 0.2694
+        }
+      ]
+    }
+  ]
+}
