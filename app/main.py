@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from app.agent import AgentService
 from app.rag import RAGService
 
 app = FastAPI(title="RAG 知识库问答助手", version="1.0.0")
@@ -16,11 +17,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 service = RAGService()
+agent_service = AgentService(service)
 
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     top_k: int = Field(default=4, ge=1, le=10)
+
+
+class AgentRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
 
 
 @app.get("/api/health")
@@ -63,3 +69,11 @@ def chat(request: ChatRequest) -> StreamingResponse:
         generate(), media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+@app.post("/api/agent/chat")
+def agent_chat(request: AgentRequest) -> dict:
+    try:
+        return agent_service.run(request.question.strip())
+    except RuntimeError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
